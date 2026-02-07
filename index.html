@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #ffe6ea;
+      width: 90vw;
+      max-width: 420px;
+      padding: 40px 25px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      color: #c0392b;
+      margin-bottom: 25px;
+      font-size: 1.8rem;
+    }
+
+    h2 {
+      color: #555;
+      font-size: 1.1rem;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      min-width: 120px;
+    }
+
+    #yesBtn {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #555;
+      color: white;
+    }
+
+    #page2 .card {
+      background: #fff0f5;
+    }
+
+    .gif {
+      margin-top: 20px;
+      width: 80%;
+      max-width: 260px;
+      border-radius: 18px;
+    }
+
+    .sad-card {
+      background: linear-gradient(145deg, #f9f9f9, #ececec);
+    }
+
+    .sad-text {
+      margin-bottom: 20px;
+      padding: 16px 28px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #7a7a7a;
+      background: rgba(255, 182, 193, 0.45);
+      border-radius: 18px;
+      backdrop-filter: blur(4px);
+    }
+
+    .bye-text {
+      color: #888;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+  <div class="card">
+    <h1>Will you be my Valentine? 💌</h1>
+    <div class="btn-row">
+      <button id="yesBtn">Yes ❤️</button>
+      <button id="noBtn">No 😒</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" style="display:none;">
+  <div class="card">
+    <h1>Yeee 😍</h1>
+    <h2>Best decision ever ❤️</h2>
+    <img class="gif"
+      src="https://media.giphy.com/media/PF6e8Xq8dVnVX1BGLS/giphy.gif">
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" style="display:none;">
+  <div class="card sad-card">
+    <div class="sad-text">I hate you...</div>
+    <img class="gif"
+      src="https://media.giphy.com/media/3o6wrvdHFbwBrUFenu/giphy.gif">
+    <h2 class="bye-text">Bye 😞</h2>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const page1 = document.getElementById("page1");
+  const page2 = document.getElementById("page2");
+  const page3 = document.getElementById("page3");
+
+  let hoverCount = 0;
+  let escaped = false;
+  let heartbreakStage = false;
+
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbyfVNCC4_tv6qV_S1cctqsW-Z57YHdwXIj8tML_3FyNkZKEChUc4gClQc9zudS-Qvm7lA/exec";
+
+  function logResponse(answer) {
+    fetch(SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: `response=${answer}`
+    });
+  }
+
+  noBtn.addEventListener("mouseenter", () => {
+    if (heartbreakStage) return;
+
+    if (!escaped) {
+      escaped = true;
+      const rect = noBtn.getBoundingClientRect();
+      document.body.appendChild(noBtn);
+      noBtn.style.position = "absolute";
+      noBtn.style.left = rect.left + "px";
+      noBtn.style.top = rect.top + "px";
+    }
+
+    hoverCount++;
+
+    if (hoverCount < 5) {
+      noBtn.style.left = Math.random() * (window.innerWidth - 150) + "px";
+      noBtn.style.top = Math.random() * (window.innerHeight - 80) + "px";
+    }
+
+    if (hoverCount === 1) noBtn.innerText = "Don't do this to me 😭";
+    else if (hoverCount === 2) noBtn.innerText = "please No 🥺";
+    else if (hoverCount === 3) noBtn.innerText = "No no please 🥺 😭";
+    else if (hoverCount === 4) noBtn.innerText = "This could be a mistake 😞";
+    else if (hoverCount === 5) {
+      noBtn.innerText = "My heart is broken 💔";
+      heartbreakStage = true;
+    }
+  });
+
+  noBtn.addEventListener("click", () => {
+    if (heartbreakStage) {
+      logResponse("No");
+      page1.style.display = "none";
+      page3.style.display = "block";
+      noBtn.style.display = "none";
+    }
+  });
+
+  yesBtn.addEventListener("click", () => {
+    logResponse("Yes");
+    page1.style.display = "none";
+    page2.style.display = "block";
+    noBtn.style.display = "none";
+  });
+</script>
+
+</body>
+</html>
